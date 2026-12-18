@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ver consultas de Codikel"
+  short_description: "Consulta proyectos, módulos y tickets de migración"
+  default_prompt: "Usa $como-usar. ¿Qué proyectos de migración puedo consultar en Codikel?"

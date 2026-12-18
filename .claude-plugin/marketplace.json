@@ -1,0 +1,15 @@
+{
+  "name": "codikel-plugins",
+  "owner": {
+    "name": "Codikel"
+  },
+  "description": "Codikel",
+  "plugins": [
+    {
+      "name": "codikel-clientes",
+      "displayName": "Codikel Clientes",
+      "description": "Consulta tus proyectos de migración, módulos y tickets de Codikel.",
+      "source": "./plugins/codikel-clientes"
+    }
+  ]
+}

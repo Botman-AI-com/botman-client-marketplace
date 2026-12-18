@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conectar Codikel Clientes"
+  short_description: "Configura la conexión de lectura con Codikel"
+  default_prompt: "Usa $setup para verificar mi conexión con Codikel."

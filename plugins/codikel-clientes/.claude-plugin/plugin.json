@@ -1,0 +1,12 @@
+{
+  "name": "codikel-clientes",
+  "version": "1.0.0",
+  "description": "Consulta tus proyectos de migración, módulos y tickets de Codikel.",
+  "author": {
+    "name": "Codikel"
+  },
+  "displayName": "Codikel Clientes",
+  "icon": "./assets/icon.svg",
+  "homepage": "https://codikel.com",
+  "privacyPolicyUrl": "https://codikel.com/privacidad"
+}

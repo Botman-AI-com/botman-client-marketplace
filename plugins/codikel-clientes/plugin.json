@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codikel-clientes",
+  "version": "1.0.0",
+  "description": "Consulta tus proyectos de migración, módulos y tickets de Codikel.",
+  "author": {
+    "name": "Codikel"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Codikel Clientes",
+        "developerName": "Codikel",
+        "category": "Productivity",
+        "brandColor": "#0646DF",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg",
+        "shortDescription": "Consulta tus proyectos de migración, módulos y tickets de Codikel.",
+        "longDescription": "Consulta tus proyectos de migración, módulos y tickets de Codikel.",
+        "defaultPrompt": [
+          "¿Qué proyectos de migración puedo consultar en Codikel?",
+          "¿Qué módulos y tickets abiertos tiene mi proyecto de migración?",
+          "¿En qué estado está este ticket de mi proyecto de Codikel?"
+        ],
+        "websiteURL": "https://codikel.com",
+        "privacyPolicyURL": "https://codikel.com/privacidad",
+        "capabilities": [
+          "Read"
+        ]
+      },
+      "onboardingSkill": "./skills/setup/SKILL.md"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "codikel-plugins",
+  "interface": {
+    "displayName": "Codikel"
+  },
+  "plugins": [
+    {
+      "name": "codikel-clientes",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codikel-clientes"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

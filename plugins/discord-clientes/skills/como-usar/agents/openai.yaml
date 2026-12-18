@@ -1,0 +1,4 @@
+interface:
+  display_name: "Consultar canales de proyecto"
+  short_description: "Lee mensajes recientes de los canales publicados para tus proyectos"
+  default_prompt: "Usa $como-usar. ¿Qué canales de Discord están publicados para mis proyectos en Codikel?"

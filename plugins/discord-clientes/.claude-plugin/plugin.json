@@ -1,0 +1,12 @@
+{
+  "name": "discord-clientes",
+  "version": "1.0.0",
+  "description": "Lee mensajes de los canales de Discord publicados para tus proyectos autorizados en Codikel.",
+  "author": {
+    "name": "Codikel"
+  },
+  "displayName": "Discord Clientes",
+  "icon": "./assets/icon.svg",
+  "homepage": "https://codikel.com",
+  "privacyPolicyUrl": "https://codikel.com/privacidad"
+}

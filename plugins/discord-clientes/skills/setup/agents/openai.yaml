@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conectar Discord Clientes"
+  short_description: "Autoriza proyectos de Codikel para consultar sus canales publicados"
+  default_prompt: "Usa $setup para verificar mi conexión de Discord Clientes."

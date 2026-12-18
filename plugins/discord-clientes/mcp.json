@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "discord-clientes": {
+      "type": "streamable-http",
+      "url": "https://codikel.com/api/mcp/discord"
+    }
+  }
+}

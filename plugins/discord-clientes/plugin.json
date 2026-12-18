@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "discord-clientes",
+  "version": "1.0.0",
+  "description": "Lee mensajes de los canales de Discord publicados para tus proyectos autorizados en Codikel.",
+  "author": {
+    "name": "Codikel"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Discord Clientes",
+        "developerName": "Codikel",
+        "category": "Productivity",
+        "brandColor": "#5865F2",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg",
+        "shortDescription": "Lee mensajes de los canales de Discord publicados para tus proyectos autorizados en Codikel.",
+        "longDescription": "Revisa conversaciones recientes de los canales que tu organización publicó para un proyecto. Inicia sesión con tu cuenta de Codikel, elige qué proyectos compartir y consulta mensajes por canal y periodo, hasta siete días.",
+        "defaultPrompt": [
+          "¿Qué canales de Discord están publicados para mis proyectos en Codikel?",
+          "Resume los acuerdos de los últimos cinco días en el canal de seguimiento de mi proyecto.",
+          "¿Qué temas siguen abiertos en los mensajes recientes del canal de entregas de mi proyecto?"
+        ],
+        "websiteURL": "https://codikel.com",
+        "privacyPolicyURL": "https://codikel.com/privacidad",
+        "capabilities": [
+          "Read"
+        ]
+      },
+      "onboardingSkill": "./skills/setup/SKILL.md"
+    }
+  }
+}

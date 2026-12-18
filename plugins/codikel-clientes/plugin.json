@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codikel-clientes",
-  "version": "1.0.0",
-  "description": "Consulta tus proyectos de migración, módulos y tickets de Codikel.",
+  "version": "1.1.0",
+  "description": "Consulta el avance y los tickets de los proyectos de migración que autorizaste en Codikel.",
   "author": {
     "name": "Codikel"
   },
@@ -15,12 +15,12 @@
         "brandColor": "#0646DF",
         "composerIcon": "./assets/icon.svg",
         "logo": "./assets/icon.svg",
-        "shortDescription": "Consulta tus proyectos de migración, módulos y tickets de Codikel.",
-        "longDescription": "Consulta tus proyectos de migración, módulos y tickets de Codikel.",
+        "shortDescription": "Consulta el avance y los tickets de los proyectos de migración que autorizaste en Codikel.",
+        "longDescription": "Busca proyectos y módulos por nombre o identificador. Revisa el avance por etapa y encuentra tickets actualizados desde una fecha. Inicia sesión en Codikel y elige la organización y los proyectos que el asistente podrá consultar.",
         "defaultPrompt": [
-          "¿Qué proyectos de migración puedo consultar en Codikel?",
-          "¿Qué módulos y tickets abiertos tiene mi proyecto de migración?",
-          "¿En qué estado está este ticket de mi proyecto de Codikel?"
+          "¿Qué proyectos activos de migración puedo consultar en Codikel?",
+          "Busca módulos de facturación en mi proyecto y resume su avance.",
+          "¿Qué tickets abiertos se actualizaron desde el lunes en este proyecto?"
         ],
         "websiteURL": "https://codikel.com",
         "privacyPolicyURL": "https://codikel.com/privacidad",

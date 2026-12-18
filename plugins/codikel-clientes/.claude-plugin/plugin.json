@@ -1,7 +1,7 @@
 {
   "name": "codikel-clientes",
-  "version": "1.0.0",
-  "description": "Consulta tus proyectos de migración, módulos y tickets de Codikel.",
+  "version": "1.1.0",
+  "description": "Consulta el avance y los tickets de los proyectos de migración que autorizaste en Codikel.",
   "author": {
     "name": "Codikel"
   },

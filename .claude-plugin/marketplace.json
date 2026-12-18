@@ -3,13 +3,19 @@
   "owner": {
     "name": "Codikel"
   },
-  "description": "Codikel",
+  "description": "Conecta tu asistente con tus proyectos de Codikel y sus canales publicados de Discord.",
   "plugins": [
     {
       "name": "codikel-clientes",
       "displayName": "Codikel Clientes",
-      "description": "Consulta tus proyectos de migración, módulos y tickets de Codikel.",
+      "description": "Consulta el avance y los tickets de los proyectos de migración que autorizaste en Codikel.",
       "source": "./plugins/codikel-clientes"
+    },
+    {
+      "name": "discord-clientes",
+      "displayName": "Discord Clientes",
+      "description": "Lee mensajes de los canales de Discord publicados para tus proyectos autorizados en Codikel.",
+      "source": "./plugins/discord-clientes"
     }
   ]
 }

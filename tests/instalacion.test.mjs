@@ -6,10 +6,13 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 
 const root = realpathSync(new URL('..', import.meta.url))
-const id = 'codikel-clientes'
-const selector = id + '@codikel-plugins'
-const missing = 'inexistente@codikel-plugins'
-const endpoint = 'https://codikel.com/api/mcp/clientes'
+const marketplace = 'codikel-plugins'
+const paquetes = [
+  { id: 'codikel-clientes', endpoint: 'https://codikel.com/api/mcp/clientes', skill: 'consultar-migracion' },
+  { id: 'discord-clientes', endpoint: 'https://codikel.com/api/mcp/discord', skill: 'leer-mensajes' },
+]
+const selector = id => id + '@' + marketplace
+const missing = selector('inexistente')
 const sandbox = '/usr/bin/sandbox-exec'
 const requiresMacOS = process.platform === 'darwin' ? false : 'Requiere el sandbox sin red de macOS'
 
@@ -54,49 +57,57 @@ function rejectsUnknownPlugin(run, ...args) {
   assert.match(result.stdout + result.stderr, /not found|could not find|does not exist/i)
 }
 
-test('Codex instala, carga el servidor HTTP y desinstala sin red', { skip: requiresMacOS }, t => {
+test('Codex instala ambos plugins y conserva una conexión cuando se desinstala la otra', { skip: requiresMacOS }, t => {
   const codex = offlineProfile(t, 'codex')
   succeeds(codex, 'plugin', 'marketplace', 'add', root)
   rejectsUnknownPlugin(codex, 'plugin', 'add', missing)
-  succeeds(codex, 'plugin', 'add', selector)
+  for (const { id } of paquetes) succeeds(codex, 'plugin', 'add', selector(id))
 
-  const list = () => JSON.parse(succeeds(codex, 'plugin', 'list', '--json', '--marketplace', 'codikel-plugins'))
-  assert.equal(list().installed.length, 1)
-  const [item] = list().installed
-  assert.equal(item.pluginId, selector)
-  assert.equal(item.enabled, true)
-  const servers = JSON.parse(succeeds(codex, 'mcp', 'list', '--json'))
-  assert.equal(servers.length, 1)
-  const [server] = servers
-  assert.equal(server.name, id)
-  assert.equal(server.enabled, true)
-  assert.equal(server.transport.type, 'streamable_http')
-  assert.equal(server.transport.url, endpoint)
-  assert.equal(server.transport.bearer_token_env_var, null)
+  const list = () => JSON.parse(succeeds(codex, 'plugin', 'list', '--json', '--marketplace', marketplace)).installed
+  const servers = () => JSON.parse(succeeds(codex, 'mcp', 'list', '--json'))
+  assert.deepEqual(list().map(({ pluginId, enabled }) => [pluginId, enabled]).sort(),
+    paquetes.map(({ id }) => [selector(id), true]))
+  assert.deepEqual(servers().map(({ name }) => name).sort(), paquetes.map(({ id }) => id))
+  for (const { id, endpoint } of paquetes) {
+    const server = servers().find(({ name }) => name === id)
+    assert.equal(server.enabled, true)
+    assert.equal(server.transport.type, 'streamable_http')
+    assert.equal(server.transport.url, endpoint)
+    assert.equal(server.transport.bearer_token_env_var, null)
 
-  succeeds(codex, 'plugin', 'remove', selector)
-  assert.equal(list().installed.length, 0)
+    succeeds(codex, 'plugin', 'remove', selector(id))
+    assert.ok(!list().some(({ pluginId }) => pluginId === selector(id)))
+    assert.ok(!servers().some(({ name }) => name === id))
+  }
+  assert.equal(list().length, 0)
+  assert.equal(servers().length, 0)
 })
 
-test('Claude Code valida, instala y descubre el servidor HTTP sin red', { skip: requiresMacOS }, t => {
+test('Claude Code valida, instala y descubre los dos servidores y sus skills sin red', { skip: requiresMacOS }, t => {
   const claude = offlineProfile(t, 'claude')
   succeeds(claude, 'plugin', 'validate', '--strict', root)
-  succeeds(claude, 'plugin', 'validate', '--strict', join(root, 'plugins', id))
+  for (const { id } of paquetes) succeeds(claude, 'plugin', 'validate', '--strict', join(root, 'plugins', id))
   succeeds(claude, 'plugin', 'marketplace', 'add', root)
   rejectsUnknownPlugin(claude, 'plugin', 'install', missing)
-  succeeds(claude, 'plugin', 'install', selector)
+  for (const { id } of paquetes) succeeds(claude, 'plugin', 'install', selector(id))
 
   const list = () => JSON.parse(succeeds(claude, 'plugin', 'list', '--json'))
-  const installed = list().find(item => item.id === selector)
-  assert.ok(installed?.enabled)
-  assert.deepEqual(installed.mcpServers, { [id]: { type: 'http', url: endpoint } })
-  const details = succeeds(claude, 'plugin', 'details', selector)
-  assert.match(details, /Skills \(3\)\s+como-usar, consultar-migracion, setup/)
-  assert.match(details, /MCP servers \(1\)\s+codikel-clientes/)
-  for (const path of ['assets/icon.svg', '.mcp.json']) {
-    assert.deepEqual(readFileSync(join(installed.installPath, path)), readFileSync(join(root, 'plugins', id, path)))
-  }
+    .filter(plugin => plugin.id.endsWith('@' + marketplace))
+  assert.deepEqual(list().map(item => item.id).sort(), paquetes.map(({ id }) => selector(id)))
+  for (const { id, endpoint, skill } of paquetes) {
+    const installed = list().find(item => item.id === selector(id))
+    assert.ok(installed?.enabled)
+    assert.deepEqual(installed.mcpServers, { [id]: { type: 'http', url: endpoint } })
+    const details = succeeds(claude, 'plugin', 'details', selector(id))
+    assert.ok(details.includes('como-usar, ' + skill + ', setup'))
+    assert.match(details, /MCP servers \(1\)/)
+    assert.ok(details.includes(id))
+    for (const path of ['assets/icon.svg', '.mcp.json', 'skills/' + skill + '/SKILL.md']) {
+      assert.deepEqual(readFileSync(join(installed.installPath, path)), readFileSync(join(root, 'plugins', id, path)))
+    }
 
-  succeeds(claude, 'plugin', 'uninstall', selector)
-  assert.ok(!list().some(item => item.id === selector))
+    succeeds(claude, 'plugin', 'uninstall', selector(id))
+    assert.ok(!list().some(item => item.id === selector(id)))
+  }
+  assert.equal(list().length, 0)
 })

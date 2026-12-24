@@ -1,31 +1,32 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codikel-clientes",
-  "version": "1.1.0",
-  "description": "Consulta el avance y los tickets de los proyectos de migración que autorizaste en Codikel.",
+  "version": "2.0.0",
+  "description": "Consulta y gestiona tus migraciones en Codikel: tickets, avance y aprobaciones, con tu usuario.",
   "author": {
     "name": "Codikel"
   },
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Codikel Clientes",
+        "displayName": "Codikel",
         "developerName": "Codikel",
         "category": "Productivity",
         "brandColor": "#0646DF",
         "composerIcon": "./assets/icon.svg",
         "logo": "./assets/icon.svg",
-        "shortDescription": "Consulta el avance y los tickets de los proyectos de migración que autorizaste en Codikel.",
-        "longDescription": "Busca proyectos y módulos por nombre o identificador. Revisa el avance por etapa y encuentra tickets actualizados desde una fecha. Inicia sesión en Codikel y elige la organización y los proyectos que el asistente podrá consultar.",
+        "shortDescription": "Consulta y gestiona tus migraciones en Codikel: tickets, avance y aprobaciones, con tu usuario.",
+        "longDescription": "Pregunta cuántos tickets hay y de qué tipo, revisa el avance por módulo, crea o corrige tickets con capturas y aprueba componentes por tu área. Entras con tu usuario de Codikel, eliges los proyectos y decides si el asistente puede hacer cambios. Cada cambio muestra antes una vista previa.",
         "defaultPrompt": [
-          "¿Qué proyectos activos de migración puedo consultar en Codikel?",
-          "Busca módulos de facturación en mi proyecto y resume su avance.",
-          "¿Qué tickets abiertos se actualizaron desde el lunes en este proyecto?"
+          "Codikel, ¿cuántos tickets tenemos y de qué tipo son?",
+          "Crea un ticket en Codikel con esta captura.",
+          "¿Qué puedo aprobar hoy por mi área en Codikel?"
         ],
         "websiteURL": "https://codikel.com",
-        "privacyPolicyURL": "https://codikel.com/privacidad",
+        "privacyPolicyURL": "https://app.codikel.com/privacidad",
         "capabilities": [
-          "Read"
+          "Read",
+          "Write"
         ]
       },
       "onboardingSkill": "./skills/setup/SKILL.md"

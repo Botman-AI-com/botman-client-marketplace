@@ -15,18 +15,6 @@
         "authentication": "ON_USE"
       },
       "category": "Productivity"
-    },
-    {
-      "name": "discord-clientes",
-      "source": {
-        "source": "local",
-        "path": "./plugins/discord-clientes"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Productivity"
     }
   ]
 }

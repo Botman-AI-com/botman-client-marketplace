@@ -1,43 +1,41 @@
-# <img src="plugins/codikel-clientes/assets/icon.svg" width="32" height="32" alt=""> Codikel Plugins
+# <img src="plugins/codikel-clientes/assets/icon.svg" width="32" height="32" alt=""> Codikel
 
-Consulta el avance de tus migraciones y las conversaciones de sus canales publicados desde Codex o Claude Code. En cada conexión eliges una organización y los proyectos que el asistente puede consultar.
+Tus migraciones en Codikel, desde Codex o Claude Code. Preguntas en tus palabras y tu asistente responde con los datos de tus proyectos.
 
-| Plugin | Qué puedes consultar | Primera consulta |
-| --- | --- | --- |
-| <img src="plugins/codikel-clientes/assets/icon.svg" width="24" height="24" alt=""> **Codikel Clientes** | Proyectos, avance por módulo y tickets de migración. | «¿Qué proyectos activos de migración puedo consultar?» |
-| <img src="plugins/discord-clientes/assets/icon.svg" width="24" height="24" alt=""> **Discord Clientes** | Mensajes recientes de canales publicados explícitamente para cada proyecto. | «¿Qué canales de Discord están publicados para mis proyectos?» |
+- «Codikel, ¿cuántos tickets tenemos y de qué tipo son?»
+- «Crea un ticket: el recibo sale en blanco. Usa esta captura.»
+- «¿Qué puedo aprobar hoy por negocio?»
 
-> Puedes instalar ambos plugins. El inicio de sesión y las consultas estarán disponibles cuando Codikel active los endpoints para clientes.
+## Instalar
 
-## Instalar y conectar
-
-Añade el catálogo una vez. Instala los plugins que quieras usar.
-
-**Codex**
-
-```sh
-codex plugin marketplace add Botman-AI-com/codikel-plugins
-codex plugin add codikel-clientes@codikel-plugins
-codex plugin add discord-clientes@codikel-plugins
-```
+Necesitas tu usuario de [Codikel](https://app.codikel.com). No hace falta VPN.
 
 **Claude Code**
 
 ```sh
 claude plugin marketplace add Botman-AI-com/codikel-plugins
 claude plugin install codikel-clientes@codikel-plugins
-claude plugin install discord-clientes@codikel-plugins
+claude mcp login plugin:codikel-clientes:codikel-clientes
 ```
 
-Cuando Codikel active el acceso, abre una sesión nueva y sigue la guía del plugin para iniciar OAuth. Inicia sesión con tu cuenta de Codikel, elige la organización, marca los proyectos concretos y revisa los permisos antes de autorizarlos. Si instalaste ambos plugins, autoriza cada conexión por separado.
+**Codex**
 
-- **Codikel Clientes** · [Conexión y recuperación](plugins/codikel-clientes/skills/setup/SKILL.md) · [Consultas y filtros](plugins/codikel-clientes/skills/consultar-migracion/SKILL.md)
-- **Discord Clientes** · [Conexión y recuperación](plugins/discord-clientes/skills/setup/SKILL.md) · [Canales, mensajes y límites](plugins/discord-clientes/skills/leer-mensajes/SKILL.md)
+```sh
+codex plugin marketplace add Botman-AI-com/codikel-plugins
+codex plugin add codikel-clientes@codikel-plugins
+codex mcp login codikel-clientes
+```
 
-## Consultar un mismo proyecto con ambos plugins
+El último comando abre el navegador. Entras con tu usuario, eliges los proyectos y decides si el asistente puede hacer cambios o solo consultar. Después abre una sesión nueva y pregunta.
 
-«En mi proyecto Renovación, lista los tickets abiertos que se actualizaron desde el lunes y resume los acuerdos de los últimos cinco días en su canal de seguimiento. Dime qué viene de cada fuente y si el resumen de mensajes es parcial».
+## Qué puede hacer
 
-El proyecto debe estar autorizado en las dos conexiones. El asistente verifica que el UUID coincida antes de combinar los resultados y usa el alias de canal devuelto para ese proyecto. Si solo una conexión lo incluye, puede responder con esa fuente e indicar qué falta. Las respuestas con mensajes se comparten con el asistente que realiza la consulta.
+| Consultar | Cambiar |
+| --- | --- |
+| Cantidad y tipo de tickets | Crear tickets, con capturas o PDF |
+| Detalle de cada ticket y su solución | Corregir, cerrar o reabrir |
+| Avance por módulo y componente | Aprobar por tus áreas (negocio, técnica, etc.) |
 
-[Privacidad de Codikel](https://codikel.com/privacidad) · [Icono de Discord](https://github.com/simple-icons/simple-icons/blob/16.0.0/icons/discord.svg) · [CC0 de Simple Icons](https://github.com/simple-icons/simple-icons/blob/16.0.0/LICENSE.md) · [Pautas de marca de Discord](https://discord.com/branding)
+Ve solo los proyectos que eliges y actúa con tu nombre y tus permisos. Antes de cada cambio te muestra una vista previa. Para cortar el acceso, cierra tu sesión en Codikel.
+
+[Ayuda con la conexión](plugins/codikel-clientes/skills/setup/SKILL.md) · [Privacidad](https://app.codikel.com/privacidad)

@@ -1,12 +1,12 @@
 {
   "name": "codikel-clientes",
-  "version": "1.1.0",
-  "description": "Consulta el avance y los tickets de los proyectos de migración que autorizaste en Codikel.",
+  "version": "2.0.0",
+  "description": "Consulta y gestiona tus migraciones en Codikel: tickets, avance y aprobaciones, con tu usuario.",
   "author": {
     "name": "Codikel"
   },
-  "displayName": "Codikel Clientes",
+  "displayName": "Codikel",
   "icon": "./assets/icon.svg",
   "homepage": "https://codikel.com",
-  "privacyPolicyUrl": "https://codikel.com/privacidad"
+  "privacyPolicyUrl": "https://app.codikel.com/privacidad"
 }

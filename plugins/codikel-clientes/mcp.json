@@ -3,7 +3,7 @@
   "mcpServers": {
     "codikel-clientes": {
       "type": "streamable-http",
-      "url": "https://codikel.com/api/mcp/clientes"
+      "url": "https://app.codikel.com/api/mcp/clientes"
     }
   }
 }

@@ -8,8 +8,7 @@ import { test } from 'node:test'
 const root = realpathSync(new URL('..', import.meta.url))
 const marketplace = 'codikel-plugins'
 const paquetes = [
-  { id: 'codikel-clientes', endpoint: 'https://codikel.com/api/mcp/clientes', skill: 'consultar-migracion' },
-  { id: 'discord-clientes', endpoint: 'https://codikel.com/api/mcp/discord', skill: 'leer-mensajes' },
+  { id: 'codikel-clientes', endpoint: 'https://app.codikel.com/api/mcp/clientes', skill: 'como-usar' },
 ]
 const selector = id => id + '@' + marketplace
 const missing = selector('inexistente')
@@ -57,7 +56,7 @@ function rejectsUnknownPlugin(run, ...args) {
   assert.match(result.stdout + result.stderr, /not found|could not find|does not exist/i)
 }
 
-test('Codex instala ambos plugins y conserva una conexión cuando se desinstala la otra', { skip: requiresMacOS }, t => {
+test('Codex instala el plugin, registra su servidor y lo quita al desinstalar', { skip: requiresMacOS }, t => {
   const codex = offlineProfile(t, 'codex')
   succeeds(codex, 'plugin', 'marketplace', 'add', root)
   rejectsUnknownPlugin(codex, 'plugin', 'add', missing)
@@ -83,7 +82,7 @@ test('Codex instala ambos plugins y conserva una conexión cuando se desinstala 
   assert.equal(servers().length, 0)
 })
 
-test('Claude Code valida, instala y descubre los dos servidores y sus skills sin red', { skip: requiresMacOS }, t => {
+test('Claude Code valida, instala y descubre el servidor y sus skills sin red', { skip: requiresMacOS }, t => {
   const claude = offlineProfile(t, 'claude')
   succeeds(claude, 'plugin', 'validate', '--strict', root)
   for (const { id } of paquetes) succeeds(claude, 'plugin', 'validate', '--strict', join(root, 'plugins', id))
@@ -99,7 +98,7 @@ test('Claude Code valida, instala y descubre los dos servidores y sus skills sin
     assert.ok(installed?.enabled)
     assert.deepEqual(installed.mcpServers, { [id]: { type: 'http', url: endpoint } })
     const details = succeeds(claude, 'plugin', 'details', selector(id))
-    assert.ok(details.includes('como-usar, ' + skill + ', setup'))
+    assert.ok(details.includes(skill + ', setup'))
     assert.match(details, /MCP servers \(1\)/)
     assert.ok(details.includes(id))
     for (const path of ['assets/icon.svg', '.mcp.json', 'skills/' + skill + '/SKILL.md']) {

@@ -1,21 +1,22 @@
 ---
 name: setup
-description: Conecta Codikel Clientes por OAuth y verifica la organización y los proyectos autorizados.
+description: Conecta Codikel con tu usuario y resuelve problemas de acceso.
 ---
 
-# Conecta Codikel Clientes
+# Conecta Codikel
 
-El inicio de sesión y las consultas requieren que Codikel active el endpoint de migraciones para clientes.
+1. Verifica que esté instalado `codikel-clientes@codikel-plugins`. Si falta, agrega el catálogo `Botman-AI-com/codikel-plugins` con `codex plugin marketplace add` o `claude plugin marketplace add`, e instálalo con `codex plugin add codikel-clientes@codikel-plugins` o `claude plugin install codikel-clientes@codikel-plugins`.
+2. Inicia la conexión:
+   - Codex: `codex mcp login codikel-clientes`
+   - Claude Code: `claude mcp login plugin:codikel-clientes:codikel-clientes`, o `/mcp` en una sesión nueva.
+3. En el navegador, la persona entra con su usuario de Codikel, elige la organización, marca los proyectos concretos y decide entre **Permitir consultas y cambios** o **Solo consultas**. Nunca pidas su contraseña ni el enlace de retorno en el chat.
+4. Abre una sesión nueva y comprueba el acceso con `codikel_projects`.
 
-1. Verifica que esté instalado y habilitado `codikel-clientes@codikel-plugins`. Si falta, añade el catálogo `Botman-AI-com/codikel-plugins` con `codex plugin marketplace add` o `claude plugin marketplace add`. Si trabajas desde una copia local, usa la ruta absoluta de su raíz. Instala con `codex plugin add codikel-clientes@codikel-plugins` o `claude plugin install codikel-clientes@codikel-plugins`.
-2. Usa el servidor incluido en el plugin. En Codex, comprueba el registro con `codex mcp list` e inicia OAuth con `codex mcp login codikel-clientes`. En Claude Code, abre una sesión nueva y selecciona en `/mcp` el servidor `codikel-clientes` del plugin. También puedes ejecutar `claude mcp login plugin:codikel-clientes:codikel-clientes`.
-3. Pide al usuario que complete el flujo en el navegador con su cuenta verificada de Codikel. El usuario elige una organización, marca los proyectos concretos que quiere compartir y revisa los permisos antes de conceder `codikel:read`. Si solicita `offline_access`, este permiso permite renovar el acceso mientras la sesión siga activa. Mantén las credenciales y el enlace de retorno dentro del flujo del cliente y de Codikel.
-4. Abre una sesión nueva si el cliente aún no muestra las herramientas. Usa `codikel_projects_list` y confirma que la lista muestra los proyectos autorizados. Instalar registra el servidor. La primera lectura comprueba el alcance concedido.
+## Si algo falla
 
-## Recupera la conexión
+- **Pide volver a entrar.** La conexión dura lo que dura la sesión de Codikel que la autorizó, y vence tras 7 días sin uso. Repite el paso 2.
+- **Falta un proyecto o no aparecen las herramientas para hacer cambios.** Repite el paso 2 y marca el proyecto o elige **Permitir consultas y cambios**.
+- **La cuenta no pertenece a una organización.** La persona tiene que aceptar la invitación de su equipo en Codikel.
+- **Límite de uso.** Espera lo que indica la respuesta antes de seguir.
 
-- **Sesión vencida o cambio de alcance.** Repite OAuth en tu cliente y elige la organización y los proyectos correctos.
-- **Proyecto ausente o acceso denegado.** Verifica la selección durante el consentimiento y el acceso actual a ese proyecto en Codikel.
-- **Servidor o herramientas ausentes.** Revisa el catálogo, el plugin habilitado y la sesión. Si hay conexiones duplicadas, selecciona la que incluye el plugin.
-
-Sigue con [las consultas de ejemplo](../como-usar/SKILL.md) y [el flujo de lectura](../consultar-migracion/SKILL.md).
+Para cortar el acceso, cierra la sesión en [app.codikel.com](https://app.codikel.com). Sigue con [las consultas y los cambios](../como-usar/SKILL.md).

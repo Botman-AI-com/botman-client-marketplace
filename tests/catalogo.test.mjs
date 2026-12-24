@@ -8,19 +8,11 @@ const marketplace = 'codikel-plugins'
 const paquetes = [
   {
     id: 'codikel-clientes',
-    nombre: 'Codikel Clientes',
-    version: '1.1.0',
+    nombre: 'Codikel',
+    version: '2.0.0',
     rutaMcp: 'clientes',
-    consulta: 'consultar-migracion',
-    herramientas: ['codikel_modules_list', 'codikel_projects_list', 'codikel_ticket_get', 'codikel_tickets_list'],
-  },
-  {
-    id: 'discord-clientes',
-    nombre: 'Discord Clientes',
-    version: '1.0.0',
-    rutaMcp: 'discord',
-    consulta: 'leer-mensajes',
-    herramientas: ['discord_channels_list', 'discord_messages_list'],
+    herramientas: ['codikel_approve', 'codikel_components', 'codikel_projects', 'codikel_summary', 'codikel_ticket',
+      'codikel_ticket_create', 'codikel_ticket_update', 'codikel_tickets', 'codikel_upload_link'],
   },
 ]
 
@@ -45,11 +37,11 @@ test('los dos catálogos enumeran las mismas instalaciones y nadie comparte el s
   })))
 })
 
-for (const { id, nombre, version, rutaMcp, consulta, herramientas } of paquetes) {
+for (const { id, nombre, version, rutaMcp, herramientas } of paquetes) {
   const plugin = new URL('../plugins/' + id + '/', import.meta.url)
 
-  test(id + ' registra solo su servidor HTTPS de lectura, sin credenciales', () => {
-    const url = 'https://codikel.com/api/mcp/' + rutaMcp
+  test(id + ' registra solo su servidor HTTPS, sin credenciales', () => {
+    const url = 'https://app.codikel.com/api/mcp/' + rutaMcp
     assert.deepEqual(json('mcp.json', plugin), {
       $schema: 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',
       mcpServers: { [id]: { type: 'streamable-http', url } },
@@ -76,9 +68,9 @@ for (const { id, nombre, version, rutaMcp, consulta, herramientas } of paquetes)
     assert.equal(ui.shortDescription, codex.description)
     assert.equal(ui.displayName, nombre)
     assert.equal(claude.displayName, nombre)
-    assert.equal(ui.privacyPolicyURL, 'https://codikel.com/privacidad')
+    assert.equal(ui.privacyPolicyURL, 'https://app.codikel.com/privacidad')
     assert.equal(claude.privacyPolicyUrl, ui.privacyPolicyURL)
-    assert.deepEqual(ui.capabilities, ['Read'])
+    assert.deepEqual(ui.capabilities, ['Read', 'Write'])
     assert.equal(extension.onboardingSkill, './skills/setup/SKILL.md')
     assert.equal(ui.defaultPrompt.length, 3)
     assert.equal(new Set(ui.defaultPrompt).size, 3)
@@ -90,7 +82,7 @@ for (const { id, nombre, version, rutaMcp, consulta, herramientas } of paquetes)
   })
 
   test(id + ' documenta sus herramientas y sus guías enlazan dentro del paquete', () => {
-    const skills = ['como-usar', consulta, 'setup'].sort()
+    const skills = ['como-usar', 'setup']
     assert.deepEqual(readdirSync(new URL('./skills/', plugin)).sort(), skills)
     for (const name of skills) {
       const base = new URL('./skills/' + name + '/SKILL.md', plugin)
@@ -105,26 +97,26 @@ for (const { id, nombre, version, rutaMcp, consulta, herramientas } of paquetes)
       }
     }
 
-    const docs = read('./skills/' + consulta + '/SKILL.md', plugin)
+    const docs = read('./skills/como-usar/SKILL.md', plugin)
     assert.deepEqual([...new Set(docs.match(/\b(?:codikel|discord)_[a-z_]+\b/g))].sort(), herramientas)
     const setup = read('./skills/setup/SKILL.md', plugin)
     assert.ok(setup.includes('codex mcp login ' + id))
     assert.ok(setup.includes('claude mcp login plugin:' + id + ':' + id))
-    assert.match(setup, /active el endpoint/i)
     assert.match(setup, /organización/)
     assert.match(setup, /proyectos concretos/)
   })
 }
 
-test('el README ofrece instalación, fichas accesibles y disponibilidad para los dos plugins', () => {
+test('el README ofrece instalación, conexión y ayuda para los dos clientes', () => {
   const readme = read('../README.md')
   for (const { id } of paquetes) {
     assert.ok(readme.includes('codex plugin add ' + id + '@' + marketplace))
     assert.ok(readme.includes('claude plugin install ' + id + '@' + marketplace))
+    assert.ok(readme.includes('codex mcp login ' + id))
+    assert.ok(readme.includes('claude mcp login plugin:' + id + ':' + id))
     assert.ok(readme.includes('plugins/' + id + '/skills/setup/SKILL.md'))
   }
   for (const [, path] of readme.matchAll(/(?:\]\(|src=")(plugins\/[^)"]+)/g)) {
     assert.ok(lstatSync(new URL('../' + path, import.meta.url)).isFile(), path)
   }
-  assert.match(readme, /active los endpoints/)
 })

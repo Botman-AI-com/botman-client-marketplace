@@ -1,14 +1,15 @@
 # Codikel Plugins
 
-Catálogo público de plugins de lectura para Codex y Claude Code.
+Catálogo público de Codikel para Codex y Claude Code.
 
-- Codex descubre los paquetes en `.agents/plugins/marketplace.json`. Claude Code los descubre en `.claude-plugin/marketplace.json`. Cada paquete se instala desde `plugins/<id>/` y conserva sus guías e icono locales.
-- Conserva el selector `<id>@codikel-plugins`, la versión y los recursos equivalentes en ambos manifiestos. `mcp.json` y `.mcp.json` apuntan al mismo servidor remoto del paquete.
-- La API de Codikel aplica OAuth y los permisos de lectura por organización y proyecto. Mantén fuera del catálogo credenciales, datos de clientes y dependencias ejecutables.
-- Comprueba cada icono a 32 × 32 px en fondo claro y oscuro.
+- Codex lee `.agents/plugins/marketplace.json` y Claude Code `.claude-plugin/marketplace.json`. Cada paquete vive en `plugins/<id>/` con sus guías e icono.
+- El ID `codikel-clientes@codikel-plugins` es estable aunque el nombre visible sea «Codikel». Versión y textos coinciden en ambos manifiestos, y `mcp.json` y `.mcp.json` apuntan al mismo servidor.
+- La URL tiene que ser la del origen donde vive la sesión (`app.codikel.com`): los clientes rechazan un servidor de otro origen.
+- El servidor está en el repositorio de Codikel (`docs/codikel-mcp.md`). Los permisos se aplican ahí. Aquí no van credenciales, datos de clientes ni código ejecutable.
+- `plugins/discord-clientes` está fuera del catálogo hasta que su servidor esté en producción.
 
 ```sh
 node --test tests/*.test.mjs
 ```
 
-La suite comprueba ambos catálogos, valida los manifiestos de Claude en modo estricto y prueba la instalación de cada plugin con ambos clientes en perfiles temporales sin red en macOS. Autorizar y leer datos reales requiere una cuenta de prueba y los endpoints habilitados.
+La suite valida los catálogos y manifiestos e instala el plugin con ambos clientes en perfiles temporales sin red (macOS).

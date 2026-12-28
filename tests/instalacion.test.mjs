@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 
 const root = realpathSync(new URL('..', import.meta.url))
-const marketplace = 'codikel-plugins'
+const marketplace = 'botman-client-marketplace'
 const paquetes = [
   { id: 'codikel-clientes', endpoint: 'https://app.codikel.com/api/mcp/clientes', skill: 'como-usar' },
 ]
@@ -16,7 +16,7 @@ const sandbox = '/usr/bin/sandbox-exec'
 const requiresMacOS = process.platform === 'darwin' ? false : 'Requiere el sandbox sin red de macOS'
 
 function offlineProfile(t, program) {
-  const profile = mkdtempSync(join(tmpdir(), 'codikel-plugins-'))
+  const profile = mkdtempSync(join(tmpdir(), 'botman-client-marketplace-'))
   t.after(() => rmSync(profile, { recursive: true, force: true }))
   const codexHome = join(profile, 'codex')
   const claudeConfig = join(profile, 'claude')

@@ -1,6 +1,6 @@
 {
   "name": "codikel-clientes",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Consulta y gestiona tus migraciones en Codikel: tickets, avance y aprobaciones, con tu usuario.",
   "author": {
     "name": "Codikel"

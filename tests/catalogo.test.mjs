@@ -4,12 +4,12 @@ import { test } from 'node:test'
 
 const read = (path, base = import.meta.url) => readFileSync(new URL(path, base), 'utf8')
 const json = (path, base) => JSON.parse(read(path, base))
-const marketplace = 'codikel-plugins'
+const marketplace = 'botman-client-marketplace'
 const paquetes = [
   {
     id: 'codikel-clientes',
     nombre: 'Codikel',
-    version: '2.0.0',
+    version: '2.1.0',
     rutaMcp: 'clientes',
     herramientas: ['codikel_approve', 'codikel_components', 'codikel_projects', 'codikel_summary', 'codikel_ticket',
       'codikel_ticket_create', 'codikel_ticket_update', 'codikel_tickets', 'codikel_upload_link'],
@@ -21,8 +21,8 @@ test('los dos catálogos enumeran las mismas instalaciones y nadie comparte el s
   const claude = json('../.claude-plugin/marketplace.json')
   assert.equal(codex.name, marketplace)
   assert.equal(claude.name, marketplace)
-  assert.equal(codex.interface.displayName, 'Codikel')
-  assert.equal(claude.owner.name, 'Codikel')
+  assert.equal(codex.interface.displayName, 'Botman · Clientes')
+  assert.equal(claude.owner.name, 'Botman')
   assert.deepEqual(codex.plugins, paquetes.map(({ id }) => ({
     name: id,
     source: { source: 'local', path: './plugins/' + id },

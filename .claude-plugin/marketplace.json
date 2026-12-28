@@ -1,9 +1,9 @@
 {
-  "name": "codikel-plugins",
+  "name": "botman-client-marketplace",
   "owner": {
-    "name": "Codikel"
+    "name": "Botman"
   },
-  "description": "Conecta tu asistente con tus proyectos de Codikel.",
+  "description": "Plugins de los productos de Botman para sus clientes. Cada uno entra con el usuario de su producto.",
   "plugins": [
     {
       "name": "codikel-clientes",

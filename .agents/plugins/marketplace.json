@@ -1,7 +1,7 @@
 {
-  "name": "codikel-plugins",
+  "name": "botman-client-marketplace",
   "interface": {
-    "displayName": "Codikel"
+    "displayName": "Botman · Clientes"
   },
   "plugins": [
     {

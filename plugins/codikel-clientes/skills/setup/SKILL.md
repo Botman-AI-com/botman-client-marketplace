@@ -5,7 +5,7 @@ description: Conecta Codikel con tu usuario y resuelve problemas de acceso.
 
 # Conecta Codikel
 
-1. Verifica que esté instalado `codikel-clientes@codikel-plugins`. Si falta, agrega el catálogo `Botman-AI-com/codikel-plugins` con `codex plugin marketplace add` o `claude plugin marketplace add`, e instálalo con `codex plugin add codikel-clientes@codikel-plugins` o `claude plugin install codikel-clientes@codikel-plugins`.
+1. Verifica que esté instalado `codikel-clientes@botman-client-marketplace`. Si falta, agrega el catálogo `Botman-AI-com/botman-client-marketplace` con `codex plugin marketplace add` o `claude plugin marketplace add`, e instálalo con `codex plugin add codikel-clientes@botman-client-marketplace` o `claude plugin install codikel-clientes@botman-client-marketplace`.
 2. Inicia la conexión:
    - Codex: `codex mcp login codikel-clientes`
    - Claude Code: `claude mcp login plugin:codikel-clientes:codikel-clientes`, o `/mcp` en una sesión nueva.

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import { lstatSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 
 const read = (path, base = import.meta.url) => readFileSync(new URL(path, base), 'utf8')
@@ -10,7 +12,6 @@ const paquetes = [
     id: 'codikel-clientes',
     nombre: 'Codikel',
     version: '2.1.0',
-    rutaMcp: 'clientes',
     herramientas: ['codikel_approve', 'codikel_components', 'codikel_projects', 'codikel_summary', 'codikel_ticket',
       'codikel_ticket_create', 'codikel_ticket_update', 'codikel_tickets', 'codikel_upload_link'],
   },
@@ -37,22 +38,8 @@ test('los dos catálogos enumeran las mismas instalaciones y nadie comparte el s
   })))
 })
 
-for (const { id, nombre, version, rutaMcp, herramientas } of paquetes) {
+for (const { id, nombre, version, herramientas } of paquetes) {
   const plugin = new URL('../plugins/' + id + '/', import.meta.url)
-
-  test(id + ' registra solo su servidor HTTPS, sin credenciales', () => {
-    const url = 'https://app.codikel.com/api/mcp/' + rutaMcp
-    assert.deepEqual(json('mcp.json', plugin), {
-      $schema: 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',
-      mcpServers: { [id]: { type: 'streamable-http', url } },
-    })
-    assert.deepEqual(json('.mcp.json', plugin), {
-      mcpServers: { [id]: { type: 'http', url } },
-    })
-    assert.deepEqual(readdirSync(plugin).sort(), [
-      '.claude-plugin', '.mcp.json', 'assets', 'mcp.json', 'plugin.json', 'skills',
-    ])
-  })
 
   test(id + ' conserva versión, marca, tres pedidos y una ficha equivalente en ambos clientes', () => {
     const codex = json('plugin.json', plugin)
@@ -118,5 +105,41 @@ test('el README ofrece instalación, conexión y ayuda para los dos clientes', (
   }
   for (const [, path] of readme.matchAll(/(?:\]\(|src=")(plugins\/[^)"]+)/g)) {
     assert.ok(lstatSync(new URL('../' + path, import.meta.url)).isFile(), path)
+  }
+})
+
+// Even unpublished packages are visible in a public checkout.
+test('cada carpeta pública contiene solo guías, iconos y el MCP remoto del producto', () => {
+  const endpoints = {
+    'codikel-clientes': 'https://app.codikel.com/api/mcp/clientes',
+    'discord-clientes': 'https://codikel.com/api/mcp/discord',
+  }
+  const root = new URL('../plugins/', import.meta.url)
+  assert.deepEqual(readdirSync(root).filter(id => id !== '.DS_Store').sort(), Object.keys(endpoints).sort())
+  for (const [id, url] of Object.entries(endpoints)) {
+    const dir = new URL(id + '/', root)
+    assert.ok(lstatSync(dir).isDirectory())
+    assert.deepEqual(readdirSync(dir).filter(file => file !== '.DS_Store').sort(), [
+      '.claude-plugin', '.mcp.json', 'assets', 'mcp.json', 'plugin.json', 'skills',
+    ])
+    for (const file of readdirSync(dir, { recursive: true })) {
+      const entry = lstatSync(join(fileURLToPath(dir), file))
+      assert.ok(!entry.isSymbolicLink(), file)
+      if (entry.isDirectory() || file.endsWith('.DS_Store')) continue
+      const relative = file.replaceAll('\\', '/')
+      assert.match(relative, /^(?:\.claude-plugin\/plugin\.json|plugin\.json|\.?mcp\.json|assets\/icon\.svg|skills\/[a-z0-9-]+\/(?:SKILL\.md|agents\/openai\.yaml))$/)
+    }
+    const schema = 'https://agent-plugins.org/schemas/1.0.0/'
+    assert.equal(json('plugin.json', dir).$schema, schema + 'plugin.schema.json')
+    assert.deepEqual(json('mcp.json', dir), {
+      $schema: schema + 'mcp.schema.json',
+      mcpServers: { [id]: { type: 'streamable-http', url } },
+    })
+    assert.deepEqual(json('.mcp.json', dir), { mcpServers: { [id]: { type: 'http', url } } })
+    for (const file of ['plugin.json', '.claude-plugin/plugin.json']) {
+      const manifest = json(file, dir)
+      assert.equal(manifest.name, id)
+      for (const key of ['hooks', 'mcpServers', 'lspServers', 'dependencies']) assert.ok(!(key in manifest), id + ': ' + key)
+    }
   }
 })
